@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudSystem - Investor Presentation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --hotel: #8b5cf6;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --danger: #ef4444;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--dark);
+            color: var(--light);
+        }
+
+        .slide {
+            width: 100%;
+            min-height: 100vh;
+            padding: 50px 70px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            page-break-after: always;
+            position: relative;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(37, 99, 235, 0.1) 100%);
+            pointer-events: none;
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 25px;
+            right: 35px;
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .logo {
+            position: absolute;
+            top: 25px;
+            left: 35px;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        h1 {
+            font-size: 52px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 38px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: var(--light);
+        }
+
+        h3 {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            color: var(--primary);
+        }
+
+        .subtitle {
+            font-size: 22px;
+            color: var(--gray);
+            margin-bottom: 35px;
+        }
+
+        .tagline {
+            font-size: 26px;
+            color: var(--secondary);
+            font-weight: 300;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 15px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 25px;
+            margin-top: 15px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-top: 15px;
+        }
+
+        .grid-5 {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .card-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .card h4 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--light);
+        }
+
+        .card p {
+            font-size: 16px;
+            color: var(--gray);
+            line-height: 1.5;
+        }
+
+        .highlight-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border: none;
+        }
+
+        .highlight-card p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .hotel-highlight {
+            background: linear-gradient(135deg, var(--hotel) 0%, #7c3aed 100%);
+            border: none;
+        }
+
+        .hotel-highlight p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .architecture-box {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 8px 0;
+        }
+
+        .architecture-box h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .architecture-box ul {
+            list-style: none;
+        }
+
+        .architecture-box li {
+            font-size: 15px;
+            color: var(--light);
+            padding: 6px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .architecture-box li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+        }
+
+        .zone-box {
+            border-radius: 10px;
+            padding: 18px;
+            margin: 8px 0;
+        }
+
+        .zone-public {
+            background: rgba(239, 68, 68, 0.2);
+            border: 2px solid rgba(239, 68, 68, 0.5);
+        }
+
+        .zone-control {
+            background: rgba(59, 130, 246, 0.2);
+            border: 2px solid rgba(59, 130, 246, 0.5);
+        }
+
+        .zone-data {
+            background: rgba(16, 185, 129, 0.2);
+            border: 2px solid rgba(16, 185, 129, 0.5);
+        }
+
+        .zone-worker {
+            background: rgba(139, 92, 246, 0.2);
+            border: 2px solid rgba(139, 92, 246, 0.5);
+        }
+
+        .zone-box h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .zone-box ul {
+            list-style: none;
+        }
+
+        .zone-box li {
+            font-size: 15px;
+            color: var(--light);
+            padding: 4px 0;
+            padding-left: 18px;
+            position: relative;
+        }
+
+        .zone-box li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 25px;
+        }
+
+        .stat-number {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: var(--gray);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th,
+        td {
+            padding: 14px 18px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 16px;
+        }
+
+        th {
+            background: rgba(37, 99, 235, 0.2);
+            font-weight: 600;
+            color: var(--light);
+        }
+
+        td {
+            color: var(--gray);
+        }
+
+        .status-complete {
+            color: var(--secondary);
+        }
+
+        .status-progress {
+            color: #f59e0b;
+        }
+
+        ul.bullet-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        ul.bullet-list li {
+            font-size: 18px;
+            color: var(--light);
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        ul.bullet-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .security-badge {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid var(--secondary);
+            border-radius: 6px;
+            padding: 8px 14px;
+            margin: 4px;
+            font-size: 14px;
+            color: var(--secondary);
+        }
+
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .flow-step {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 16px 24px;
+            text-align: center;
+            min-width: 160px;
+        }
+
+        .flow-step.public {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .flow-step.worker {
+            border-color: #8b5cf6;
+            background: rgba(139, 92, 246, 0.1);
+        }
+
+        .flow-step.control {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .flow-step.data {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .flow-step.success {
+            border-color: #22c55e;
+            background: rgba(34, 197, 94, 0.2);
+        }
+
+        .flow-step h5 {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .flow-step p {
+            font-size: 16px;
+            color: var(--light);
+        }
+
+        .flow-arrow {
+            font-size: 24px;
+            color: var(--gray);
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, var(--primary) 0%, #7c3aed 100%);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .cta-box h3 {
+            color: white;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .cta-box p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 18px;
+        }
+
+        .key-point {
+            background: rgba(245, 158, 11, 0.15);
+            border-left: 4px solid var(--accent);
+            padding: 12px 18px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .key-point p {
+            color: var(--light);
+            font-size: 18px;
+        }
+
+        .key-point strong {
+            color: var(--accent);
+        }
+
+        .success-message {
+            background: rgba(34, 197, 94, 0.2);
+            border: 2px solid #22c55e;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .success-message h4 {
+            color: #22c55e;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .success-message p {
+            color: var(--light);
+            font-size: 16px;
+        }
+
+        .worker-card {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 18px 14px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .worker-card .icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .worker-card strong {
+            display: block;
+            font-size: 15px;
+            margin-bottom: 6px;
+            color: var(--light);
+        }
+
+        .worker-card .db-role {
+            font-size: 13px;
+            color: var(--accent);
+            background: rgba(245, 158, 11, 0.2);
+            padding: 4px 10px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 6px;
+            font-family: monospace;
+        }
+
+        .worker-card .serves {
+            font-size: 14px;
+            color: var(--gray);
+            margin-top: 6px;
+        }
+
+        .blast-card {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 10px;
+            padding: 18px;
+            margin: 8px 0;
+        }
+
+        .blast-card h5 {
+            color: var(--danger);
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .blast-card .attacker {
+            font-size: 16px;
+            color: var(--light);
+            margin-bottom: 10px;
+        }
+
+        .blast-card .can-access {
+            font-size: 16px;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .blast-card .cannot-access {
+            font-size: 16px;
+            color: var(--secondary);
+        }
+
+        .plan-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .plan-card.featured {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border: none;
+        }
+
+        .plan-card h4 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .plan-card .price {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--secondary);
+            margin: 10px 0;
+        }
+
+        .plan-card.featured .price {
+            color: white;
+        }
+
+        .plan-card ul {
+            list-style: none;
+            text-align: left;
+            margin-top: 12px;
+        }
+
+        .plan-card li {
+            font-size: 14px;
+            color: var(--gray);
+            padding: 5px 0;
+        }
+
+        .plan-card.featured li {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        @media print {
+            .slide {
+                height: 100vh;
+                page-break-after: always;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SLIDE 1: Title -->
+    <div class="slide">
+        <h1>CloudSystem</h1>
+        <p class="subtitle">Enterprise Multi-Tenant SaaS Platform</p>
+        <p class="tagline">Powering the Future of Hospitality & Service Industries</p>
+        <div style="margin-top: 50px;">
+            <span class="security-badge">ISO 27001</span>
+            <span class="security-badge">SOC 2</span>
+            <span class="security-badge">Enterprise Security</span>
+        </div>
+        <p class="slide-number">1</p>
+    </div>
+
+    <!-- SLIDE 2: Multi-Industry Platform -->
+    <div class="slide">
+        <span class="logo">CloudSystem</span>
+        <h2>🎯 Multi-Industry Platform</h2>
+        <p class="subtitle">One Platform, Four Business Profiles — Each Fully Isolated</p>
+
+        <div class="grid-4">
+            <div class="card" style="padding: 25px;">
+                <div class="card-icon" style="font-size: 48px;">🍽️</div>
+                <h4 style="font-size: 20px; margin-top: 12px;">Restaurant</h4>
+                <p style="font-size: 14px; margin-top: 8px;">Tables, Orders, Menu, POS</p>
+                <p style="margin-top: 12px; font-size: 14px; color: var(--accent); font-family: monospace;">
+                    cms_restaurant_api</p>
+            </div>
+            <div class="card hotel-highlight" style="padding: 25px;">
+                <div class="card-icon" style="font-size: 48px;">🏨</div>
+                <h4 style="font-size: 20px; margin-top: 12px;">Hotel</h4>
+                <p style="font-size: 14px; margin-top: 8px;"><strong>Rooms, Reservations, Housekeeping</strong></p>
+                <p style="margin-top: 12px; font-size: 14px; color: rgba(255,255,255,0.8); font-family: monospace;">
+                    cms_hotel_api</p>
+            </div>
+            <div class="card" style="padding: 25px;">
+                <div class="card-icon" style="font-size: 48px;">👨‍🍳</div>
+                <h4 style="font-size: 20px; margin-top: 12px;">Kitchen</h4>
+                <p style="font-size: 14px; margin-top: 8px;">Production, Inventory, QC</p>
+                <p style="margin-top: 12px; font-size: 14px; color: var(--accent); font-family: monospace;">
+                    cms_kitchen_api</p>
+            </div>
+            <div class="card" style="padding: 25px;">
+                <div class="card-icon" style="font-size: 48px;">💆</div>
+                <h4 style="font-size: 20px; margin-top: 12px;">Spa</h4>
+                <p style="font-size: 14px; margin-top: 8px;">Treatments, Appointments</p>
+                <p style="margin-top: 12px; font-size: 14px; color: var(--accent); font-family: monospace;">cms_spa_api
+                </p>
+            </div>
+        </div>
+
+        <!-- Schema-Per-Profile + Dedicated DB Roles (Green styled version) -->
+        <div
+            style="background: rgba(16, 185, 129, 0.1); border: 3px solid #10b981; border-radius: 14px; padding: 20px 25px; margin-top: 15px;">
+            <p style="font-size: 17px; color: #10b981; margin: 0 0 12px 0; font-weight: 700;">🔐 Schema-Per-Profile +
+                Dedicated DB Roles</p>
+            <p style="font-size: 15px; color: white; margin: 0 0 15px 0;">
+                <code
+                    style="background: rgba(139, 92, 246, 0.3); padding: 3px 8px; border-radius: 5px; color: #c4b5fd;">cms_hotel_api</code>
+                can <strong>ONLY</strong> access <code
+                    style="background: rgba(16, 185, 129, 0.3); padding: 3px 8px; border-radius: 5px; color: #6ee7b7;">hotel.*</code>
+                tables.
+                PostgreSQL enforces isolation at the database level — Restaurant profile <strong>cannot read</strong>
+                Hotel data.
+            </p>
+
+            <p style="font-size: 16px; color: #93c5fd; margin: 0 0 10px 0; font-weight: 700;">🏢 Think of it like floors
+                in a building:</p>
+            <div style="margin-left: 20px;">
+                <p style="font-size: 15px; color: white; margin: 6px 0;">🏨 <strong>Hotel</strong> on Floor 1 — <code
+                        style="color: #c4b5fd;">cms_hotel_api</code></p>
+                <p style="font-size: 15px; color: white; margin: 6px 0;">🍽️ <strong>Restaurant</strong> on Floor 2 —
+                    <code style="color: #c4b5fd;">cms_restaurant_api</code>
+                </p>
+                <p style="font-size: 15px; color: white; margin: 6px 0;">👨‍🍳 <strong>Kitchen</strong> on Floor 3 —
+                    <code style="color: #c4b5fd;">cms_kitchen_api</code>
+                </p>
+            </div>
+            <p style="font-size: 14px; color: #6ee7b7; margin: 12px 0 0 0;">
+                <strong>Your elevator key only goes to YOUR floor.</strong> Even if someone steals the Hotel key, they
+                can <strong>ONLY</strong> access Floor 1 — never the Restaurant or Kitchen.
+            </p>
+        </div>
+
+        <!-- Compliance Tables -->
+        <div style="display: flex; gap: 15px; margin-top: 15px;">
+            <!-- ISO 27001 Table -->
+            <div
+                style="flex: 1; background: rgba(59, 130, 246, 0.1); border: 2px solid #3b82f6; border-radius: 10px; padding: 12px;">
+                <p style="font-size: 14px; color: #3b82f6; font-weight: 700; margin: 0 0 8px 0;">📋 ISO 27001</p>
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse;">
+                    <tr style="background: rgba(59, 130, 246, 0.2);">
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Control</th>
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Description</th>
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Schema-Per-Profile</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #60a5fa; font-weight: 600;">A.8.2.1</td>
+                        <td style="padding: 5px; color: white;">Classification of information</td>
+                        <td style="padding: 5px; color: #6ee7b7;">Each profile has own schema</td>
+                    </tr>
+                    <tr style="background: rgba(59, 130, 246, 0.1);">
+                        <td style="padding: 5px; color: #60a5fa; font-weight: 600;">A.9.1.1</td>
+                        <td style="padding: 5px; color: white;">Access control policy</td>
+                        <td style="padding: 5px; color: #6ee7b7;">cms_hotel_api → hotel.* only</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #60a5fa; font-weight: 600;">A.9.4.1</td>
+                        <td style="padding: 5px; color: white;">Access restriction</td>
+                        <td style="padding: 5px; color: #6ee7b7;">PostgreSQL enforces isolation</td>
+                    </tr>
+                </table>
+            </div>
+            <!-- SOC 2 Table -->
+            <div
+                style="flex: 1; background: rgba(16, 185, 129, 0.1); border: 2px solid #10b981; border-radius: 10px; padding: 12px;">
+                <p style="font-size: 14px; color: #10b981; font-weight: 700; margin: 0 0 8px 0;">🛡️ SOC 2</p>
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse;">
+                    <tr style="background: rgba(16, 185, 129, 0.2);">
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Criteria</th>
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Description</th>
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Schema-Per-Profile</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #34d399; font-weight: 600;">CC6.1</td>
+                        <td style="padding: 5px; color: white;">Logical access controls</td>
+                        <td style="padding: 5px; color: #93c5fd;">Dedicated DB roles per profile</td>
+                    </tr>
+                    <tr style="background: rgba(16, 185, 129, 0.1);">
+                        <td style="padding: 5px; color: #34d399; font-weight: 600;">CC6.3</td>
+                        <td style="padding: 5px; color: white;">Role-based access</td>
+                        <td style="padding: 5px; color: #93c5fd;">Each profile has own API role</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #34d399; font-weight: 600;">CC5.2</td>
+                        <td style="padding: 5px; color: white;">Separation of duties</td>
+                        <td style="padding: 5px; color: #93c5fd;">Restaurant ≠ Hotel data</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <p class="slide-number">2</p>
+    </div>
+
+    <!-- SLIDE 3: Architecture Overview -->
+    <div class="slide">
+        <span class="logo">CloudSystem</span>
+        <h2>🏗️ Four-Plane Security Architecture</h2>
+        <p class="subtitle">Complete Isolation — Each Plane Uses Workers for All Writes</p>
+
+        <div class="grid-4" style="gap: 15px;">
+            <div class="zone-box zone-public">
+                <h4 style="color: #ef4444;">🌐 Public Edge</h4>
+                <ul>
+                    <li>Self-signup only</li>
+                    <li><strong>Completely isolated</strong></li>
+                    <li>Separate database</li>
+                    <li>No callback to user</li>
+                    <li style="color: var(--accent);">→ Orchestrator Worker (processes self-service registrations)</li>
+                </ul>
+            </div>
+            <div class="zone-box zone-control">
+                <h4 style="color: #3b82f6;">⚙️ Control Plane</h4>
+                <ul>
+                    <li>Customer/Reseller portal</li>
+                    <li>Billing dashboard</li>
+                    <li><strong>READ-ONLY DB</strong></li>
+                    <li>Entra ID JWT</li>
+                    <li style="color: var(--accent);">→ ControlPlane Worker (manages customer lifecycle)</li>
+                    <li style="color: var(--accent);">→ Provisioning Worker (creates tenant schemas)</li>
+                    <li style="color: var(--accent);">→ Billing Worker (invoice generation)</li>
+                </ul>
+            </div>
+            <div class="zone-box zone-data">
+                <h4 style="color: #10b981;">📊 Data Plane</h4>
+                <ul>
+                    <li>Hotel/Restaurant ops</li>
+                    <li>White-label UI</li>
+                    <li><strong>READ-ONLY DB</strong></li>
+                    <li>Own JWT tokens</li>
+                    <li style="color: var(--accent);">→ Identity.Tenant Worker (tenant user management)</li>
+                    <li style="color: var(--accent);">→ Usage Worker (tracks billing metrics)</li>
+                </ul>
+            </div>
+            <div class="zone-box"
+                style="background: rgba(251, 146, 60, 0.2); border: 2px solid rgba(251, 146, 60, 0.5);">
+                <h4 style="color: #fb923c;">👑 Super Admin Portal</h4>
+                <ul>
+                    <li>Separate service app</li>
+                    <li>Platform-wide billing</li>
+                    <li>All revenue combined</li>
+                    <li>Audit & monitoring</li>
+                    <li style="color: var(--accent);">→ Billing Worker (platform revenue aggregation)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="key-point">
+            <p><strong>CQRS Pattern:</strong> All portals (Customer, Reseller, Data Plane) can only
+                <strong>READ</strong> from the database. When users perform actions that require writes, the portal
+                sends a command to RabbitMQ → the dedicated Workers shown above execute with their own secure DB
+                credentials.
+            </p>
+        </div>
+
+        <!-- Compliance Tables -->
+        <div style="display: flex; gap: 15px; margin-top: 15px;">
+            <!-- ISO 27001 Table -->
+            <div
+                style="flex: 1; background: rgba(59, 130, 246, 0.1); border: 2px solid #3b82f6; border-radius: 10px; padding: 12px;">
+                <p style="font-size: 14px; color: #3b82f6; font-weight: 700; margin: 0 0 8px 0;">📋 ISO 27001</p>
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse;">
+                    <tr style="background: rgba(59, 130, 246, 0.2);">
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Control</th>
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Description</th>
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            CQRS Alignment</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #60a5fa; font-weight: 600;">A.9.2.3</td>
+                        <td style="padding: 5px; color: white;">Privileged access rights</td>
+                        <td style="padding: 5px; color: #6ee7b7;">Workers have dedicated DB credentials</td>
+                    </tr>
+                    <tr style="background: rgba(59, 130, 246, 0.1);">
+                        <td style="padding: 5px; color: #60a5fa; font-weight: 600;">A.9.4.1</td>
+                        <td style="padding: 5px; color: white;">Access restriction</td>
+                        <td style="padding: 5px; color: #6ee7b7;">Portals = READ, Workers = WRITE</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #60a5fa; font-weight: 600;">A.12.4.1</td>
+                        <td style="padding: 5px; color: white;">Event logging</td>
+                        <td style="padding: 5px; color: #6ee7b7;">Queue provides audit trail</td>
+                    </tr>
+                </table>
+            </div>
+            <!-- SOC 2 Table -->
+            <div
+                style="flex: 1; background: rgba(16, 185, 129, 0.1); border: 2px solid #10b981; border-radius: 10px; padding: 12px;">
+                <p style="font-size: 14px; color: #10b981; font-weight: 700; margin: 0 0 8px 0;">🛡️ SOC 2</p>
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse;">
+                    <tr style="background: rgba(16, 185, 129, 0.2);">
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Criteria</th>
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Description</th>
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            CQRS Alignment</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #34d399; font-weight: 600;">CC6.1</td>
+                        <td style="padding: 5px; color: white;">Logical access security</td>
+                        <td style="padding: 5px; color: #93c5fd;">Separation of read/write paths</td>
+                    </tr>
+                    <tr style="background: rgba(16, 185, 129, 0.1);">
+                        <td style="padding: 5px; color: #34d399; font-weight: 600;">CC6.3</td>
+                        <td style="padding: 5px; color: white;">Role-based access</td>
+                        <td style="padding: 5px; color: #93c5fd;">Workers have specific DB roles</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #34d399; font-weight: 600;">CC6.6</td>
+                        <td style="padding: 5px; color: white;">Boundary protection</td>
+                        <td style="padding: 5px; color: #93c5fd;">RabbitMQ as control boundary</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <p class="slide-number">3</p>
+    </div>
+
+    <!-- SLIDE 4: Registration Flow - DMZ Architecture -->
+    <div class="slide">
+        <span class="logo">CloudSystem</span>
+        <h2>📝 Registration Flow — Network Zone Architecture</h2>
+        <p class="subtitle">Public Edge Portal is Internet-Exposed — Public DB is in DMZ — Workers are Internal</p>
+
+        <!-- Network Zone Architecture Diagram - 2x Scale -->
+        <div
+            style="display: flex; align-items: stretch; justify-content: center; gap: 0; margin: 35px 0; flex-wrap: nowrap;">
+
+            <!-- INTERNET ZONE -->
+            <div
+                style="background: rgba(59, 130, 246, 0.15); border: 6px solid #3b82f6; border-radius: 24px; padding: 35px 28px; position: relative; min-width: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <div
+                    style="position: absolute; top: -16px; left: 50%; transform: translateX(-50%); background: #0f172a; padding: 0 16px; color: #3b82f6; font-weight: 700; font-size: 18px; white-space: nowrap;">
+                    🌐 INTERNET</div>
+                <div style="text-align: center;">
+                    <div
+                        style="background: rgba(59, 130, 246, 0.3); border: 4px solid #3b82f6; border-radius: 16px; padding: 24px;">
+                        <p style="font-size: 52px; margin: 0;">🌐</p>
+                        <p style="font-size: 18px; color: white; margin: 8px 0 0 0; font-weight: 600;">Public Edge</p>
+                        <p style="font-size: 14px; color: #93c5fd; margin: 4px 0 0 0;">Self-Signup Portal</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Arrow: Internet → DMZ (WRITE-ONLY) -->
+            <div
+                style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 15px;">
+                <div style="background: #ef4444; height: 6px; width: 70px; position: relative;">
+                    <div
+                        style="position: absolute; right: -12px; top: -8px; width: 0; height: 0; border-left: 18px solid #ef4444; border-top: 10px solid transparent; border-bottom: 10px solid transparent;">
+                    </div>
+                </div>
+                <p style="font-size: 14px; color: #ef4444; margin: 6px 0 0 0; font-weight: 700;">WRITE</p>
+            </div>
+
+            <!-- Firewall 1 -->
+            <div
+                style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 10px;">
+                <div
+                    style="background: linear-gradient(180deg, #f97316 0%, #c2410c 100%); width: 36px; height: 160px; border-radius: 6px; display: flex; flex-direction: column; justify-content: space-around; padding: 12px 5px; box-shadow: 0 0 15px rgba(249, 115, 22, 0.5);">
+                    <div style="background: #7c2d12; height: 16px; border-radius: 3px;"></div>
+                    <div style="background: #7c2d12; height: 16px; border-radius: 3px;"></div>
+                    <div style="background: #7c2d12; height: 16px; border-radius: 3px;"></div>
+                    <div style="background: #7c2d12; height: 16px; border-radius: 3px;"></div>
+                    <div style="background: #7c2d12; height: 16px; border-radius: 3px;"></div>
+                </div>
+                <p style="font-size: 14px; color: #f97316; margin-top: 6px; font-weight: 700;">🔥 FW</p>
+            </div>
+
+            <!-- DMZ ZONE (Public DB only) -->
+            <div
+                style="background: rgba(239, 68, 68, 0.15); border: 6px dashed #ef4444; border-radius: 24px; padding: 35px 28px; position: relative; min-width: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <div
+                    style="position: absolute; top: -16px; left: 50%; transform: translateX(-50%); background: #0f172a; padding: 0 16px; color: #ef4444; font-weight: 700; font-size: 18px; white-space: nowrap;">
+                    🛡️ DMZ</div>
+                <div style="text-align: center;">
+                    <div
+                        style="background: rgba(239, 68, 68, 0.3); border: 4px solid #ef4444; border-radius: 16px; padding: 24px;">
+                        <p style="font-size: 52px; margin: 0;">💾</p>
+                        <p style="font-size: 18px; color: white; margin: 8px 0 0 0; font-weight: 600;">Public DB</p>
+                        <p style="font-size: 14px; color: #fca5a5; margin: 4px 0 0 0;">Isolated</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Arrow: DMZ ← Internal (READ-ONLY) -->
+            <div
+                style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 15px;">
+                <div style="background: #10b981; height: 6px; width: 70px; position: relative;">
+                    <div
+                        style="position: absolute; left: -12px; top: -8px; width: 0; height: 0; border-right: 18px solid #10b981; border-top: 10px solid transparent; border-bottom: 10px solid transparent;">
+                    </div>
+                </div>
+                <p style="font-size: 14px; color: #10b981; margin: 6px 0 0 0; font-weight: 700;">READ</p>
+            </div>
+
+            <!-- Firewall 2 -->
+            <div
+                style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 10px;">
+                <div
+                    style="background: linear-gradient(180deg, #f97316 0%, #c2410c 100%); width: 36px; height: 160px; border-radius: 6px; display: flex; flex-direction: column; justify-content: space-around; padding: 12px 5px; box-shadow: 0 0 15px rgba(249, 115, 22, 0.5);">
+                    <div style="background: #7c2d12; height: 16px; border-radius: 3px;"></div>
+                    <div style="background: #7c2d12; height: 16px; border-radius: 3px;"></div>
+                    <div style="background: #7c2d12; height: 16px; border-radius: 3px;"></div>
+                    <div style="background: #7c2d12; height: 16px; border-radius: 3px;"></div>
+                    <div style="background: #7c2d12; height: 16px; border-radius: 3px;"></div>
+                </div>
+                <p style="font-size: 14px; color: #f97316; margin-top: 6px; font-weight: 700;">🔥 FW</p>
+            </div>
+
+            <!-- INTERNAL ZONE - WORKERS -->
+            <div
+                style="background: rgba(139, 92, 246, 0.15); border: 6px solid #8b5cf6; border-radius: 24px; padding: 35px 24px; position: relative; min-width: 480px;">
+                <div
+                    style="position: absolute; top: -16px; left: 50%; transform: translateX(-50%); background: #0f172a; padding: 0 16px; color: #8b5cf6; font-weight: 700; font-size: 18px; white-space: nowrap;">
+                    🔒 INTERNAL ZONE (LAN)</div>
+                <div style="display: flex; align-items: center; justify-content: center; gap: 18px;">
+                    <!-- Orchestrator Worker -->
+                    <div style="text-align: center;">
+                        <div
+                            style="background: rgba(139, 92, 246, 0.3); border: 4px solid #8b5cf6; border-radius: 16px; padding: 18px 20px;">
+                            <p style="font-size: 40px; margin: 0;">⚡</p>
+                            <p style="font-size: 16px; color: white; margin: 5px 0 0 0; font-weight: 600;">Orchestrator
+                            </p>
+                            <p style="font-size: 13px; color: #c4b5fd; margin: 3px 0 0 0;">Worker</p>
+                        </div>
+                        <p style="font-size: 12px; color: #10b981; margin-top: 5px;">← READS DMZ</p>
+                    </div>
+                    <!-- Arrow to RabbitMQ -->
+                    <div style="color: #8b5cf6; font-size: 32px; font-weight: bold;">→</div>
+                    <!-- RabbitMQ -->
+                    <div style="text-align: center;">
+                        <div
+                            style="background: rgba(245, 158, 11, 0.3); border: 4px solid #f59e0b; border-radius: 16px; padding: 18px 20px;">
+                            <p style="font-size: 40px; margin: 0;">📨</p>
+                            <p style="font-size: 16px; color: white; margin: 5px 0 0 0; font-weight: 600;">RabbitMQ</p>
+                            <p style="font-size: 13px; color: #fcd34d; margin: 3px 0 0 0;">Queue</p>
+                        </div>
+                    </div>
+                    <!-- Arrow to Provisioning Worker -->
+                    <div style="color: #8b5cf6; font-size: 32px; font-weight: bold;">→</div>
+                    <!-- Provisioning Worker -->
+                    <div style="text-align: center;">
+                        <div
+                            style="background: rgba(16, 185, 129, 0.3); border: 4px solid #10b981; border-radius: 16px; padding: 18px 20px;">
+                            <p style="font-size: 40px; margin: 0;">🔧</p>
+                            <p style="font-size: 16px; color: white; margin: 5px 0 0 0; font-weight: 600;">Provisioning
+                            </p>
+                            <p style="font-size: 13px; color: #6ee7b7; margin: 3px 0 0 0;">Worker</p>
+                        </div>
+                        <p style="font-size: 12px; color: #f59e0b; margin-top: 5px;">LIMITED ACCESS</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Firewall 3: Workers → DB Zone -->
+            <div
+                style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 10px;">
+                <div
+                    style="background: linear-gradient(180deg, #f97316 0%, #c2410c 100%); width: 36px; height: 160px; border-radius: 6px; display: flex; flex-direction: column; justify-content: space-around; padding: 12px 5px; box-shadow: 0 0 15px rgba(249, 115, 22, 0.5);">
+                    <div style="background: #7c2d12; height: 16px; border-radius: 3px;"></div>
+                    <div style="background: #7c2d12; height: 16px; border-radius: 3px;"></div>
+                    <div style="background: #7c2d12; height: 16px; border-radius: 3px;"></div>
+                    <div style="background: #7c2d12; height: 16px; border-radius: 3px;"></div>
+                    <div style="background: #7c2d12; height: 16px; border-radius: 3px;"></div>
+                </div>
+                <p style="font-size: 14px; color: #f97316; margin-top: 6px; font-weight: 700;">🔥 FW</p>
+            </div>
+
+            <!-- DATABASE ZONE - CP DB -->
+            <div
+                style="background: rgba(59, 130, 246, 0.15); border: 6px solid #3b82f6; border-radius: 24px; padding: 35px 28px; position: relative; min-width: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <div
+                    style="position: absolute; top: -16px; left: 50%; transform: translateX(-50%); background: #0f172a; padding: 0 16px; color: #3b82f6; font-weight: 700; font-size: 18px; white-space: nowrap;">
+                    🗄️ DB ZONE</div>
+                <div style="text-align: center;">
+                    <div
+                        style="background: rgba(59, 130, 246, 0.3); border: 4px solid #3b82f6; border-radius: 16px; padding: 24px;">
+                        <p style="font-size: 44px; margin: 0;">🗄️</p>
+                        <p style="font-size: 18px; color: white; margin: 6px 0 0 0; font-weight: 600;">CP DB</p>
+                        <p style="font-size: 14px; color: #93c5fd; margin: 4px 0 0 0;">Control Plane</p>
+                    </div>
+                    <p style="font-size: 12px; color: #10b981; margin-top: 6px;">WRITE (add user)</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- User Flow Summary -->
+        <div class="success-message" style="margin: 20px 0;">
+            <h4 style="font-size: 18px;">✉️ User submits signup → "You're all set! Check your mailbox."</h4>
+            <p style="font-size: 14px;">Portal WRITES to Public DB (DMZ) → Orchestrator Worker READS from DMZ → sends
+                command to RabbitMQ → Provisioning Worker WRITES to CP DB (limited: add user only)</p>
+        </div>
+
+        <div class="key-point">
+            <p style="font-size: 16px;"><strong>Zone Isolation:</strong> Public Edge Portal (Internet) can only
+                <strong>WRITE</strong> to Public DB (DMZ). <strong>Orchestrator Worker</strong> (Internal)
+                <strong>READS</strong> from DMZ → sends command via <strong>RabbitMQ</strong> → <strong>Provisioning
+                    Worker</strong> <strong>WRITES</strong> to Control Plane DB with <strong>limited access</strong>
+                (can only add users).
+            </p>
+        </div>
+
+        <!-- Compliance Tables -->
+        <div style="display: flex; gap: 15px; margin-top: 15px;">
+            <!-- ISO 27001 Table -->
+            <div
+                style="flex: 1; background: rgba(59, 130, 246, 0.1); border: 2px solid #3b82f6; border-radius: 10px; padding: 12px;">
+                <p style="font-size: 14px; color: #3b82f6; font-weight: 700; margin: 0 0 8px 0;">📋 ISO 27001</p>
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse;">
+                    <tr style="background: rgba(59, 130, 246, 0.2);">
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Control</th>
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Description</th>
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Zone Architecture</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #60a5fa; font-weight: 600;">A.13.1.1</td>
+                        <td style="padding: 5px; color: white;">Network controls</td>
+                        <td style="padding: 5px; color: #6ee7b7;">Firewalls between zones</td>
+                    </tr>
+                    <tr style="background: rgba(59, 130, 246, 0.1);">
+                        <td style="padding: 5px; color: #60a5fa; font-weight: 600;">A.13.1.3</td>
+                        <td style="padding: 5px; color: white;">Segregation in networks</td>
+                        <td style="padding: 5px; color: #6ee7b7;">DMZ isolates Public DB</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #60a5fa; font-weight: 600;">A.9.4.2</td>
+                        <td style="padding: 5px; color: white;">Secure log-on procedures</td>
+                        <td style="padding: 5px; color: #6ee7b7;">No direct Internal access</td>
+                    </tr>
+                </table>
+            </div>
+            <!-- SOC 2 Table -->
+            <div
+                style="flex: 1; background: rgba(16, 185, 129, 0.1); border: 2px solid #10b981; border-radius: 10px; padding: 12px;">
+                <p style="font-size: 14px; color: #10b981; font-weight: 700; margin: 0 0 8px 0;">🛡️ SOC 2</p>
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse;">
+                    <tr style="background: rgba(16, 185, 129, 0.2);">
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Criteria</th>
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Description</th>
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Zone Architecture</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #34d399; font-weight: 600;">CC6.6</td>
+                        <td style="padding: 5px; color: white;">Boundary protection</td>
+                        <td style="padding: 5px; color: #93c5fd;">Firewall between zones</td>
+                    </tr>
+                    <tr style="background: rgba(16, 185, 129, 0.1);">
+                        <td style="padding: 5px; color: #34d399; font-weight: 600;">CC6.7</td>
+                        <td style="padding: 5px; color: white;">Restricts transmission</td>
+                        <td style="padding: 5px; color: #93c5fd;">DMZ → Internal via Workers</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #34d399; font-weight: 600;">CC7.1</td>
+                        <td style="padding: 5px; color: white;">Detection of events</td>
+                        <td style="padding: 5px; color: #93c5fd;">Zones enable monitoring</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <p class="slide-number">4</p>
+    </div>
+
+    <!-- SLIDE 5: Tenant Creation Flow - Network Zone Architecture -->
+    <div class="slide">
+        <span class="logo">CloudSystem</span>
+        <h2>🏢 Tenant Creation Flow (Hotel Example)</h2>
+        <p class="subtitle">Control Plane and Data Plane are Separate Zones — Workers are Internal (No Public Access)
+        </p>
+
+        <!-- Network Zone Architecture Diagram - 2x Scale (matching Slide 4) -->
+        <div
+            style="display: flex; align-items: stretch; justify-content: center; gap: 0; margin: 35px 0; flex-wrap: nowrap;">
+
+            <!-- CONTROL PLANE ZONE -->
+            <div
+                style="background: rgba(139, 92, 246, 0.15); border: 6px solid #8b5cf6; border-radius: 24px; padding: 35px 28px; position: relative; min-width: 180px;">
+                <div
+                    style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: #0f172a; padding: 0 16px; color: #8b5cf6; font-weight: 700; font-size: 16px; white-space: nowrap;">
+                    ⚙️ CONTROL PLANE</div>
+                <div style="text-align: center;">
+                    <div
+                        style="background: rgba(139, 92, 246, 0.3); border: 4px solid #8b5cf6; border-radius: 16px; padding: 20px 18px;">
+                        <p style="font-size: 42px; margin: 0;">🖥️</p>
+                        <p style="font-size: 16px; color: white; margin: 6px 0 0 0; font-weight: 600;">CP Portal</p>
+                        <p style="font-size: 13px; color: #c4b5fd; margin: 3px 0 0 0;">Reseller</p>
+                    </div>
+                    <p style="font-size: 13px; color: #93c5fd; margin-top: 6px;">🔐 Entra ID</p>
+                    <p style="font-size: 12px; color: #f59e0b; margin-top: 3px;">READ-ONLY DB</p>
+                </div>
+            </div>
+
+            <!-- FIREWALL 1: CP → Internal -->
+            <div
+                style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 10px;">
+                <div
+                    style="background: linear-gradient(180deg, #f97316 0%, #c2410c 100%); width: 30px; height: 135px; border-radius: 5px; display: flex; flex-direction: column; justify-content: space-around; padding: 10px 5px; box-shadow: 0 0 15px rgba(249, 115, 22, 0.5);">
+                    <div style="background: #7c2d12; height: 12px; border-radius: 3px;"></div>
+                    <div style="background: #7c2d12; height: 12px; border-radius: 3px;"></div>
+                    <div style="background: #7c2d12; height: 12px; border-radius: 3px;"></div>
+                    <div style="background: #7c2d12; height: 12px; border-radius: 3px;"></div>
+                    <div style="background: #7c2d12; height: 12px; border-radius: 3px;"></div>
+                </div>
+                <p style="font-size: 12px; color: #f97316; margin-top: 6px; font-weight: 700;">🔥 FW</p>
+            </div>
+
+            <!-- INTERNAL ZONE (Workers - No Public Access) -->
+            <div
+                style="background: rgba(16, 185, 129, 0.1); border: 6px dashed #10b981; border-radius: 24px; padding: 35px 22px; position: relative; min-width: 680px;">
+                <div
+                    style="position: absolute; top: -16px; left: 50%; transform: translateX(-50%); background: #0f172a; padding: 0 16px; color: #10b981; font-weight: 700; font-size: 18px; white-space: nowrap;">
+                    🔒 INTERNAL ZONE (No Public Access)</div>
+                <div style="display: flex; align-items: center; justify-content: center; gap: 18px;">
+                    <!-- RabbitMQ -->
+                    <div style="text-align: center;">
+                        <div
+                            style="background: rgba(245, 158, 11, 0.3); border: 4px solid #f59e0b; border-radius: 16px; padding: 18px 15px;">
+                            <p style="font-size: 36px; margin: 0;">📨</p>
+                            <p style="font-size: 15px; color: white; margin: 5px 0 0 0; font-weight: 600;">RabbitMQ</p>
+                        </div>
+                    </div>
+                    <!-- Arrow -->
+                    <div style="color: #10b981; font-size: 28px; font-weight: bold;">→</div>
+                    <!-- ControlPlane Worker -->
+                    <div style="text-align: center;">
+                        <div
+                            style="background: rgba(139, 92, 246, 0.25); border: 4px solid #8b5cf6; border-radius: 16px; padding: 18px 15px;">
+                            <p style="font-size: 36px; margin: 0;">⚡</p>
+                            <p style="font-size: 15px; color: white; margin: 5px 0 0 0; font-weight: 600;">ControlPlane
+                            </p>
+                            <p style="font-size: 12px; color: #c4b5fd; margin: 2px 0 0 0;">Worker</p>
+                        </div>
+                        <p style="font-size: 12px; color: #8b5cf6; margin-top: 5px;">→ CP DB</p>
+                    </div>
+                    <!-- Arrow -->
+                    <div style="color: #10b981; font-size: 28px; font-weight: bold;">→</div>
+                    <!-- Provisioning Worker -->
+                    <div style="text-align: center;">
+                        <div
+                            style="background: rgba(16, 185, 129, 0.3); border: 4px solid #10b981; border-radius: 16px; padding: 18px 15px;">
+                            <p style="font-size: 36px; margin: 0;">🔧</p>
+                            <p style="font-size: 15px; color: white; margin: 5px 0 0 0; font-weight: 600;">Provisioning
+                            </p>
+                            <p style="font-size: 12px; color: #6ee7b7; margin: 2px 0 0 0;">Worker</p>
+                        </div>
+                        <p style="font-size: 12px; color: #6ee7b7; margin-top: 5px;">Schema</p>
+                    </div>
+                    <!-- Arrow -->
+                    <div style="color: #10b981; font-size: 28px; font-weight: bold;">→</div>
+                    <!-- Identity Worker -->
+                    <div style="text-align: center;">
+                        <div
+                            style="background: rgba(16, 185, 129, 0.3); border: 4px solid #10b981; border-radius: 16px; padding: 18px 15px;">
+                            <p style="font-size: 36px; margin: 0;">🔐</p>
+                            <p style="font-size: 15px; color: white; margin: 5px 0 0 0; font-weight: 600;">
+                                Identity.Tenant</p>
+                            <p style="font-size: 12px; color: #6ee7b7; margin: 2px 0 0 0;">Worker</p>
+                        </div>
+                        <p style="font-size: 12px; color: #6ee7b7; margin-top: 5px;">Admin</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FIREWALL 2: Internal → Data Plane -->
+            <div
+                style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 10px;">
+                <div
+                    style="background: linear-gradient(180deg, #f97316 0%, #c2410c 100%); width: 30px; height: 135px; border-radius: 5px; display: flex; flex-direction: column; justify-content: space-around; padding: 10px 5px; box-shadow: 0 0 15px rgba(249, 115, 22, 0.5);">
+                    <div style="background: #7c2d12; height: 12px; border-radius: 3px;"></div>
+                    <div style="background: #7c2d12; height: 12px; border-radius: 3px;"></div>
+                    <div style="background: #7c2d12; height: 12px; border-radius: 3px;"></div>
+                    <div style="background: #7c2d12; height: 12px; border-radius: 3px;"></div>
+                    <div style="background: #7c2d12; height: 12px; border-radius: 3px;"></div>
+                </div>
+                <p style="font-size: 12px; color: #f97316; margin-top: 6px; font-weight: 700;">🔥 FW</p>
+            </div>
+
+            <!-- DATA PLANE DB ZONE -->
+            <div
+                style="background: rgba(59, 130, 246, 0.15); border: 6px solid #3b82f6; border-radius: 24px; padding: 35px 28px; position: relative; min-width: 180px;">
+                <div
+                    style="position: absolute; top: -16px; left: 50%; transform: translateX(-50%); background: #0f172a; padding: 0 16px; color: #3b82f6; font-weight: 700; font-size: 18px; white-space: nowrap;">
+                    �️ DP DB ZONE</div>
+                <div style="text-align: center;">
+                    <div
+                        style="background: rgba(59, 130, 246, 0.3); border: 4px solid #3b82f6; border-radius: 16px; padding: 24px;">
+                        <p style="font-size: 52px; margin: 0;">🗄️</p>
+                        <p style="font-size: 18px; color: white; margin: 8px 0 0 0; font-weight: 600;">Hotel Schema</p>
+                        <p style="font-size: 14px; color: #93c5fd; margin: 4px 0 0 0;">hotel.*</p>
+                    </div>
+                    <p style="font-size: 14px; color: #10b981; margin-top: 8px;">🎫 Own JWT + Identity</p>
+                    <p style="font-size: 13px; color: #93c5fd; margin-top: 4px;">WRITE (create schema)</p>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- User Flow Summary -->
+        <div class="success-message" style="margin: 20px 0;">
+            <h4 style="font-size: 18px;">🏨 Reseller creates "Grand Hotel" → Hotel admin receives credentials</h4>
+            <p style="font-size: 14px;">CP Portal (READ-ONLY DB) <strong>sends command to</strong> RabbitMQ 🔥
+                [INTERNAL: ControlPlane Worker → Provisioning Worker → Identity.Tenant Worker] 🔥 Data Plane (Hotel
+                Active)</p>
+        </div>
+
+        <div class="key-point">
+            <p style="font-size: 16px;"><strong>Complete Zone Separation:</strong> Control Plane and Data Plane have
+                <strong>NO direct interaction</strong>. All <strong>Workers run in Internal Zone</strong> (no public
+                access). Portals have <strong>READ-ONLY</strong> DB access. Each tenant gets <strong>isolated schema +
+                    separate JWT</strong> (ISO 27001 A.9.2.3 / SOC 2 CC6.1).
+            </p>
+        </div>
+
+        <!-- Compliance Tables -->
+        <div style="display: flex; gap: 15px; margin-top: 15px;">
+            <!-- ISO 27001 Table -->
+            <div
+                style="flex: 1; background: rgba(59, 130, 246, 0.1); border: 2px solid #3b82f6; border-radius: 10px; padding: 12px;">
+                <p style="font-size: 14px; color: #3b82f6; font-weight: 700; margin: 0 0 8px 0;">📋 ISO 27001</p>
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse;">
+                    <tr style="background: rgba(59, 130, 246, 0.2);">
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Control</th>
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Description</th>
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Tenant Isolation</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #60a5fa; font-weight: 600;">A.9.2.3</td>
+                        <td style="padding: 5px; color: white;">Privileged access rights</td>
+                        <td style="padding: 5px; color: #6ee7b7;">Workers have dedicated DB credentials</td>
+                    </tr>
+                    <tr style="background: rgba(59, 130, 246, 0.1);">
+                        <td style="padding: 5px; color: #60a5fa; font-weight: 600;">A.9.2.5</td>
+                        <td style="padding: 5px; color: white;">Review of access rights</td>
+                        <td style="padding: 5px; color: #6ee7b7;">Each tenant has own JWT</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #60a5fa; font-weight: 600;">A.14.1.3</td>
+                        <td style="padding: 5px; color: white;">Protecting app services</td>
+                        <td style="padding: 5px; color: #6ee7b7;">CP/DP zones fully separated</td>
+                    </tr>
+                </table>
+            </div>
+            <!-- SOC 2 Table -->
+            <div
+                style="flex: 1; background: rgba(16, 185, 129, 0.1); border: 2px solid #10b981; border-radius: 10px; padding: 12px;">
+                <p style="font-size: 14px; color: #10b981; font-weight: 700; margin: 0 0 8px 0;">🛡️ SOC 2</p>
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse;">
+                    <tr style="background: rgba(16, 185, 129, 0.2);">
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Criteria</th>
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Description</th>
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Tenant Isolation</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #34d399; font-weight: 600;">CC6.1</td>
+                        <td style="padding: 5px; color: white;">Logical access controls</td>
+                        <td style="padding: 5px; color: #93c5fd;">Complete zone separation</td>
+                    </tr>
+                    <tr style="background: rgba(16, 185, 129, 0.1);">
+                        <td style="padding: 5px; color: #34d399; font-weight: 600;">CC6.2</td>
+                        <td style="padding: 5px; color: white;">Registration/authorization</td>
+                        <td style="padding: 5px; color: #93c5fd;">Own schema + own JWT</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #34d399; font-weight: 600;">CC6.3</td>
+                        <td style="padding: 5px; color: white;">Role-based access</td>
+                        <td style="padding: 5px; color: #93c5fd;">Workers have specific DB roles</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <p class="slide-number">5</p>
+    </div>
+
+    <!-- SLIDE 6: Blast Radius Analysis -->
+    <div class="slide">
+        <span class="logo">CloudSystem</span>
+        <h2>🛡️ Blast Radius Analysis</h2>
+        <p class="subtitle">What Happens If Each Component Is Compromised?</p>
+
+        <div class="grid-4" style="gap: 12px;">
+            <div class="blast-card">
+                <h5>🌐 Public Edge Compromised</h5>
+                <div class="attacker"><strong>Attacker can:</strong></div>
+                <div class="can-access">⚠️ See pending registrations<br>⚠️ Submit fake signups</div>
+                <div class="cannot-access">✅ Cannot access tenant data<br>✅ Cannot see subscriptions<br>✅ Cannot reach
+                    Control/Data Plane</div>
+            </div>
+            <div class="blast-card">
+                <h5>⚙️ Control Plane Compromised</h5>
+                <div class="attacker"><strong>Attacker can:</strong></div>
+                <div class="can-access">⚠️ Read customer list<br>⚠️ See subscription info<br>⚠️ Send commands to queue
+                </div>
+                <div class="cannot-access">✅ Cannot write to database<br>✅ Cannot access tenant data<br>✅ Commands
+                    validated by workers</div>
+            </div>
+            <div class="blast-card">
+                <h5>📊 Data Plane Compromised</h5>
+                <div class="attacker"><strong>Attacker can:</strong></div>
+                <div class="can-access">⚠️ Read tenant business data<br>⚠️ See hotel reservations</div>
+                <div class="cannot-access">✅ Cannot write to database<br>✅ Cannot access other profiles<br>✅ RLS limits
+                    to one tenant</div>
+            </div>
+            <div class="blast-card">
+                <h5>⚡ Single Worker Compromised</h5>
+                <div class="attacker"><strong>Attacker can:</strong></div>
+                <div class="can-access">⚠️ Access that worker's tables only</div>
+                <div class="cannot-access">✅ Cannot access other workers' DBs<br>✅ Each worker has own role<br>✅ Least
+                    privilege enforced</div>
+            </div>
+        </div>
+
+        <div class="key-point">
+            <p><strong>Defense in Depth:</strong> No single point of failure. Even inside the "trusted" zone, each
+                component has minimal permissions. Compromise of one component does NOT give access to the entire
+                system.</p>
+        </div>
+
+        <!-- Compliance Tables -->
+        <div style="display: flex; gap: 15px; margin-top: 15px;">
+            <!-- ISO 27001 Table -->
+            <div
+                style="flex: 1; background: rgba(59, 130, 246, 0.1); border: 2px solid #3b82f6; border-radius: 10px; padding: 12px;">
+                <p style="font-size: 14px; color: #3b82f6; font-weight: 700; margin: 0 0 8px 0;">📋 ISO 27001</p>
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse;">
+                    <tr style="background: rgba(59, 130, 246, 0.2);">
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Control</th>
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Description</th>
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Blast Radius</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #60a5fa; font-weight: 600;">A.13.1.3</td>
+                        <td style="padding: 5px; color: white;">Segregation in networks</td>
+                        <td style="padding: 5px; color: #6ee7b7;">Zone isolation limits spread</td>
+                    </tr>
+                    <tr style="background: rgba(59, 130, 246, 0.1);">
+                        <td style="padding: 5px; color: #60a5fa; font-weight: 600;">A.9.4.1</td>
+                        <td style="padding: 5px; color: white;">Information access restriction</td>
+                        <td style="padding: 5px; color: #6ee7b7;">Per-component permissions</td>
+                    </tr>
+                </table>
+            </div>
+            <!-- SOC 2 Table -->
+            <div
+                style="flex: 1; background: rgba(16, 185, 129, 0.1); border: 2px solid #10b981; border-radius: 10px; padding: 12px;">
+                <p style="font-size: 14px; color: #10b981; font-weight: 700; margin: 0 0 8px 0;">🛡️ SOC 2</p>
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse;">
+                    <tr style="background: rgba(16, 185, 129, 0.2);">
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Criteria</th>
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Description</th>
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Blast Radius</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #34d399; font-weight: 600;">CC6.6</td>
+                        <td style="padding: 5px; color: white;">Restrict logical access</td>
+                        <td style="padding: 5px; color: #93c5fd;">Minimal cross-zone access</td>
+                    </tr>
+                    <tr style="background: rgba(16, 185, 129, 0.1);">
+                        <td style="padding: 5px; color: #34d399; font-weight: 600;">CC7.2</td>
+                        <td style="padding: 5px; color: white;">Incident response</td>
+                        <td style="padding: 5px; color: #93c5fd;">Containment by design</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <p class="slide-number">6</p>
+    </div>
+
+    <!-- SLIDE 7: Workers with Actual DB Roles -->
+    <div class="slide">
+        <span class="logo">CloudSystem</span>
+        <h2>⚡ Background Workers — Least Privilege DB Access</h2>
+        <p class="subtitle">Each Worker Has Dedicated PostgreSQL Role (From docker-compose.yml)</p>
+
+        <!-- Workers Table (same style as ISO/SOC compliance tables) -->
+        <div
+            style="background: rgba(139, 92, 246, 0.1); border: 2px solid #8b5cf6; border-radius: 10px; padding: 15px; margin-top: 15px;">
+            <p style="font-size: 16px; color: #8b5cf6; font-weight: 700; margin: 0 0 12px 0;">⚡ Workers</p>
+            <table style="width: 100%; font-size: 12px; border-collapse: collapse;">
+                <tr style="background: rgba(139, 92, 246, 0.2);">
+                    <th
+                        style="padding: 8px; text-align: left; color: #c4b5fd; border-bottom: 1px solid #8b5cf6; width: 5%;">
+                        Icon</th>
+                    <th
+                        style="padding: 8px; text-align: left; color: #c4b5fd; border-bottom: 1px solid #8b5cf6; width: 25%;">
+                        Worker</th>
+                    <th
+                        style="padding: 8px; text-align: left; color: #c4b5fd; border-bottom: 1px solid #8b5cf6; width: 70%;">
+                        Purpose</th>
+                </tr>
+                <tr>
+                    <td style="padding: 6px; font-size: 20px;">🎯</td>
+                    <td style="padding: 6px; color: #10b981; font-weight: 600;">Orchestrator.Worker</td>
+                    <td style="padding: 6px; color: white;">Reads registrations from DMZ, coordinates provisioning flow
+                    </td>
+                </tr>
+                <tr style="background: rgba(139, 92, 246, 0.1);">
+                    <td style="padding: 6px; font-size: 20px;">⚙️</td>
+                    <td style="padding: 6px; color: #8b5cf6; font-weight: 600;">ControlPlane.Worker</td>
+                    <td style="padding: 6px; color: white;">Creates customers & resellers in Entra ID (SSO, MFA, B2B),
+                        manages subscriptions</td>
+                </tr>
+                <tr>
+                    <td style="padding: 6px; font-size: 20px;">🔧</td>
+                    <td style="padding: 6px; color: #f97316; font-weight: 600;">Provisioning.Worker</td>
+                    <td style="padding: 6px; color: white;">Creates tenant schemas in Data Plane database</td>
+                </tr>
+                <tr style="background: rgba(139, 92, 246, 0.1);">
+                    <td style="padding: 6px; font-size: 20px;">🔐</td>
+                    <td style="padding: 6px; color: #3b82f6; font-weight: 600;">Identity.Control.Worker</td>
+                    <td style="padding: 6px; color: white;">Stores customer/reseller metadata in Control Plane DB</td>
+                </tr>
+                <tr>
+                    <td style="padding: 6px; font-size: 20px;">👤</td>
+                    <td style="padding: 6px; color: #ec4899; font-weight: 600;">Identity.Tenant.Worker</td>
+                    <td style="padding: 6px; color: white;">Creates tenant users (staff) in Data Plane DB, issues JWTs
+                    </td>
+                </tr>
+                <tr style="background: rgba(139, 92, 246, 0.1);">
+                    <td style="padding: 6px; font-size: 20px;">📊</td>
+                    <td style="padding: 6px; color: #eab308; font-weight: 600;">Usage.Worker</td>
+                    <td style="padding: 6px; color: white;">Tracks billing metrics and usage statistics (read-only)</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Key Security Point -->
+        <div class="key-point" style="margin-top: 20px;">
+            <p><strong>Least Privilege:</strong> Each worker has its own PostgreSQL account with limited access to
+                specific databases and tables.</p>
+        </div>
+
+        <!-- Compliance Tables -->
+        <div style="display: flex; gap: 15px; margin-top: 15px;">
+            <!-- ISO 27001 Table -->
+            <div
+                style="flex: 1; background: rgba(59, 130, 246, 0.1); border: 2px solid #3b82f6; border-radius: 10px; padding: 12px;">
+                <p style="font-size: 14px; color: #3b82f6; font-weight: 700; margin: 0 0 8px 0;">📋 ISO 27001</p>
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse;">
+                    <tr style="background: rgba(59, 130, 246, 0.2);">
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Control</th>
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Description</th>
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Worker Implementation</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #60a5fa; font-weight: 600;">A.9.2.3</td>
+                        <td style="padding: 5px; color: white;">Privileged access rights</td>
+                        <td style="padding: 5px; color: #6ee7b7;">Each worker has own DB role</td>
+                    </tr>
+                    <tr style="background: rgba(59, 130, 246, 0.1);">
+                        <td style="padding: 5px; color: #60a5fa; font-weight: 600;">A.9.4.1</td>
+                        <td style="padding: 5px; color: white;">Access restriction</td>
+                        <td style="padding: 5px; color: #6ee7b7;">Table-level GRANT statements</td>
+                    </tr>
+                </table>
+            </div>
+            <!-- SOC 2 Table -->
+            <div
+                style="flex: 1; background: rgba(16, 185, 129, 0.1); border: 2px solid #10b981; border-radius: 10px; padding: 12px;">
+                <p style="font-size: 14px; color: #10b981; font-weight: 700; margin: 0 0 8px 0;">🛡️ SOC 2</p>
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse;">
+                    <tr style="background: rgba(16, 185, 129, 0.2);">
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Criteria</th>
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Description</th>
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Worker Implementation</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #34d399; font-weight: 600;">CC6.1</td>
+                        <td style="padding: 5px; color: white;">Logical access controls</td>
+                        <td style="padding: 5px; color: #93c5fd;">PostgreSQL role per worker</td>
+                    </tr>
+                    <tr style="background: rgba(16, 185, 129, 0.1);">
+                        <td style="padding: 5px; color: #34d399; font-weight: 600;">CC6.3</td>
+                        <td style="padding: 5px; color: white;">Role-based access</td>
+                        <td style="padding: 5px; color: #93c5fd;">Minimal required permissions</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <p class="slide-number">7</p>
+    </div>
+
+    <!-- SLIDE 8: RBAC & Location Hierarchy -->
+    <div class="slide">
+        <span class="logo">CloudSystem</span>
+        <h2>👥 Hierarchical RBAC</h2>
+        <p class="subtitle">Location-Scoped Access Control for Multi-Property Businesses</p>
+
+        <div class="grid-2">
+            <div class="architecture-box">
+                <h4>🏢 Location Hierarchy</h4>
+                <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; margin-top: 10px;">
+                    <div style="margin-left: 0;">📁 <strong>ORGANIZATION</strong> (Top level)</div>
+                    <div style="margin-left: 25px;">📁 <strong>COUNTRY</strong></div>
+                    <div style="margin-left: 50px;">📁 <strong>CITY</strong></div>
+                    <div style="margin-left: 75px;">🏨 <strong>FACILITY</strong> (Physical location)</div>
+                </div>
+                <p style="font-size: 12px; color: var(--gray); margin-top: 12px;"><strong>Example:</strong> Hilton Corp
+                    → USA → NYC → Times Square Hotel</p>
+            </div>
+            <div class="architecture-box">
+                <h4>🔑 Access Inheritance</h4>
+                <ul>
+                    <li><strong>Assign at CITY level</strong> → User has access to ALL facilities in that city</li>
+                    <li><strong>Assign at COUNTRY level</strong> → Access to ALL cities and facilities</li>
+                    <li><strong>Assign at ORGANIZATION level</strong> → Access to entire hierarchy</li>
+                    <li><strong>Assign at FACILITY level</strong> → Single location only</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Roles Table (same style as other slides) -->
+        <div
+            style="background: rgba(139, 92, 246, 0.1); border: 2px solid #8b5cf6; border-radius: 10px; padding: 15px; margin-top: 15px;">
+            <p style="font-size: 16px; color: #8b5cf6; font-weight: 700; margin: 0 0 12px 0;">👥 Role Assignments</p>
+            <table style="width: 100%; font-size: 12px; border-collapse: collapse;">
+                <tr style="background: rgba(139, 92, 246, 0.2);">
+                    <th style="padding: 8px; text-align: left; color: #c4b5fd; border-bottom: 1px solid #8b5cf6;">Role
+                    </th>
+                    <th style="padding: 8px; text-align: left; color: #c4b5fd; border-bottom: 1px solid #8b5cf6;">Scope
+                    </th>
+                    <th style="padding: 8px; text-align: left; color: #c4b5fd; border-bottom: 1px solid #8b5cf6;">
+                        Example</th>
+                </tr>
+                <tr>
+                    <td style="padding: 6px; color: #10b981; font-weight: 600;">TenantAdmin</td>
+                    <td style="padding: 6px; color: white;">Entire Tenant</td>
+                    <td style="padding: 6px; color: white;">CEO sees all properties</td>
+                </tr>
+                <tr style="background: rgba(139, 92, 246, 0.1);">
+                    <td style="padding: 6px; color: #3b82f6; font-weight: 600;">RegionalManager</td>
+                    <td style="padding: 6px; color: white;">Country/City level</td>
+                    <td style="padding: 6px; color: white;">NYC manager sees all NYC hotels</td>
+                </tr>
+                <tr>
+                    <td style="padding: 6px; color: #f97316; font-weight: 600;">FacilityManager</td>
+                    <td style="padding: 6px; color: white;">Single Facility</td>
+                    <td style="padding: 6px; color: white;">Times Square GM</td>
+                </tr>
+                <tr style="background: rgba(139, 92, 246, 0.1);">
+                    <td style="padding: 6px; color: #ec4899; font-weight: 600;">Staff</td>
+                    <td style="padding: 6px; color: white;">Single Facility</td>
+                    <td style="padding: 6px; color: white;">Front desk clerk</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="key-point" style="margin-top: 15px;">
+            <p><strong>Enterprise Flexibility:</strong> Users assigned at higher levels automatically inherit access to
+                all subordinate locations.
+                When promoted, users seamlessly acquire the expanded scope of their new role without manual
+                reconfiguration.</p>
+        </div>
+
+        <!-- Compliance Tables -->
+        <div style="display: flex; gap: 15px; margin-top: 15px;">
+            <!-- ISO 27001 Table -->
+            <div
+                style="flex: 1; background: rgba(59, 130, 246, 0.1); border: 2px solid #3b82f6; border-radius: 10px; padding: 12px;">
+                <p style="font-size: 14px; color: #3b82f6; font-weight: 700; margin: 0 0 8px 0;">📋 ISO 27001</p>
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse;">
+                    <tr style="background: rgba(59, 130, 246, 0.2);">
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Control</th>
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Description</th>
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            RBAC</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #60a5fa; font-weight: 600;">A.9.2.1</td>
+                        <td style="padding: 5px; color: white;">User registration</td>
+                        <td style="padding: 5px; color: #6ee7b7;">Hierarchical assignment</td>
+                    </tr>
+                    <tr style="background: rgba(59, 130, 246, 0.1);">
+                        <td style="padding: 5px; color: #60a5fa; font-weight: 600;">A.9.2.2</td>
+                        <td style="padding: 5px; color: white;">Access provisioning</td>
+                        <td style="padding: 5px; color: #6ee7b7;">Inheritance model</td>
+                    </tr>
+                </table>
+            </div>
+            <!-- SOC 2 Table -->
+            <div
+                style="flex: 1; background: rgba(16, 185, 129, 0.1); border: 2px solid #10b981; border-radius: 10px; padding: 12px;">
+                <p style="font-size: 14px; color: #10b981; font-weight: 700; margin: 0 0 8px 0;">🛡️ SOC 2</p>
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse;">
+                    <tr style="background: rgba(16, 185, 129, 0.2);">
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Criteria</th>
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Description</th>
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            RBAC</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #34d399; font-weight: 600;">CC6.2</td>
+                        <td style="padding: 5px; color: white;">Access authorization</td>
+                        <td style="padding: 5px; color: #93c5fd;">Role-based scoping</td>
+                    </tr>
+                    <tr style="background: rgba(16, 185, 129, 0.1);">
+                        <td style="padding: 5px; color: #34d399; font-weight: 600;">CC6.3</td>
+                        <td style="padding: 5px; color: white;">Role-based access</td>
+                        <td style="padding: 5px; color: #93c5fd;">Location inheritance</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <p class="slide-number">8</p>
+    </div>
+
+    <!-- SLIDE 9: Rate Limiting -->
+    <div class="slide">
+        <span class="logo">CloudSystem</span>
+        <h2>⚡ API Rate Limiting</h2>
+        <p class="subtitle">Protecting Against Abuse & Ensuring Availability</p>
+
+        <!-- Rate Limiting Policies Table -->
+        <div
+            style="background: rgba(139, 92, 246, 0.1); border: 2px solid #8b5cf6; border-radius: 10px; padding: 15px; margin-top: 15px;">
+            <p style="font-size: 16px; color: #8b5cf6; font-weight: 700; margin: 0 0 12px 0;">🚦 Rate Limiting Policies
+            </p>
+            <table style="width: 100%; font-size: 12px; border-collapse: collapse;">
+                <tr style="background: rgba(139, 92, 246, 0.2);">
+                    <th style="padding: 8px; text-align: left; color: #c4b5fd; border-bottom: 1px solid #8b5cf6;">Policy
+                    </th>
+                    <th style="padding: 8px; text-align: left; color: #c4b5fd; border-bottom: 1px solid #8b5cf6;">Limit
+                    </th>
+                    <th style="padding: 8px; text-align: left; color: #c4b5fd; border-bottom: 1px solid #8b5cf6;">Window
+                    </th>
+                    <th style="padding: 8px; text-align: left; color: #c4b5fd; border-bottom: 1px solid #8b5cf6;">
+                        Purpose</th>
+                </tr>
+                <tr>
+                    <td style="padding: 6px; color: #10b981; font-weight: 600;">Global</td>
+                    <td style="padding: 6px; color: white;">100 req</td>
+                    <td style="padding: 6px; color: white;">1 min</td>
+                    <td style="padding: 6px; color: white;">All requests per user/IP</td>
+                </tr>
+                <tr style="background: rgba(139, 92, 246, 0.1);">
+                    <td style="padding: 6px; color: #ef4444; font-weight: 600;">Auth</td>
+                    <td style="padding: 6px; color: white;">5 req</td>
+                    <td style="padding: 6px; color: white;">1 min</td>
+                    <td style="padding: 6px; color: white;">Brute-force protection</td>
+                </tr>
+                <tr>
+                    <td style="padding: 6px; color: #3b82f6; font-weight: 600;">API</td>
+                    <td style="padding: 6px; color: white;">100 req</td>
+                    <td style="padding: 6px; color: white;">1 min</td>
+                    <td style="padding: 6px; color: white;">Standard API calls</td>
+                </tr>
+                <tr style="background: rgba(139, 92, 246, 0.1);">
+                    <td style="padding: 6px; color: #f97316; font-weight: 600;">Admin</td>
+                    <td style="padding: 6px; color: white;">200 req</td>
+                    <td style="padding: 6px; color: white;">1 min</td>
+                    <td style="padding: 6px; color: white;">Admin endpoints (relaxed)</td>
+                </tr>
+                <tr>
+                    <td style="padding: 6px; color: #eab308; font-weight: 600;">Public</td>
+                    <td style="padding: 6px; color: white;">20 req</td>
+                    <td style="padding: 6px; color: white;">1 min</td>
+                    <td style="padding: 6px; color: white;">Signup, public forms</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="key-point" style="margin-top: 15px;">
+            <p><strong>Applied To:</strong> PublicEdge.Api, ControlPlane.Api, DataPlane.Api — all endpoints protected
+                with .NET 10 built-in rate limiting middleware.</p>
+        </div>
+
+        <!-- Compliance Tables -->
+        <div style="display: flex; gap: 15px; margin-top: 15px;">
+            <!-- ISO 27001 Table -->
+            <div
+                style="flex: 1; background: rgba(59, 130, 246, 0.1); border: 2px solid #3b82f6; border-radius: 10px; padding: 12px;">
+                <p style="font-size: 14px; color: #3b82f6; font-weight: 700; margin: 0 0 8px 0;">📋 ISO 27001</p>
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse;">
+                    <tr style="background: rgba(59, 130, 246, 0.2);">
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Control</th>
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Description</th>
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Rate Limiting</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #60a5fa; font-weight: 600;">A.12.1.3</td>
+                        <td style="padding: 5px; color: white;">Capacity management</td>
+                        <td style="padding: 5px; color: #6ee7b7;">Request throttling</td>
+                    </tr>
+                    <tr style="background: rgba(59, 130, 246, 0.1);">
+                        <td style="padding: 5px; color: #60a5fa; font-weight: 600;">A.14.1.2</td>
+                        <td style="padding: 5px; color: white;">Secure app services</td>
+                        <td style="padding: 5px; color: #6ee7b7;">DoS protection</td>
+                    </tr>
+                </table>
+            </div>
+            <!-- SOC 2 Table -->
+            <div
+                style="flex: 1; background: rgba(16, 185, 129, 0.1); border: 2px solid #10b981; border-radius: 10px; padding: 12px;">
+                <p style="font-size: 14px; color: #10b981; font-weight: 700; margin: 0 0 8px 0;">🛡️ SOC 2</p>
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse;">
+                    <tr style="background: rgba(16, 185, 129, 0.2);">
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Criteria</th>
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Description</th>
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Rate Limiting</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #34d399; font-weight: 600;">A1.1</td>
+                        <td style="padding: 5px; color: white;">Availability</td>
+                        <td style="padding: 5px; color: #93c5fd;">Prevents overload</td>
+                    </tr>
+                    <tr style="background: rgba(16, 185, 129, 0.1);">
+                        <td style="padding: 5px; color: #34d399; font-weight: 600;">CC6.1</td>
+                        <td style="padding: 5px; color: white;">Logical access</td>
+                        <td style="padding: 5px; color: #93c5fd;">Per-user throttling</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <p class="slide-number">9</p>
+    </div>
+
+    <!-- SLIDE 10: Pricing Strategy -->
+    <div class="slide">
+        <span class="logo">CloudSystem</span>
+        <h2>💰 Pricing Strategy</h2>
+        <p class="subtitle">Free → Pay-As-You-Go → Upgrade When Limits Hit</p>
+
+        <!-- Pricing Table (standardized format) -->
+        <div
+            style="background: rgba(139, 92, 246, 0.1); border: 2px solid #8b5cf6; border-radius: 10px; padding: 15px; margin-top: 15px;">
+            <p style="font-size: 16px; color: #8b5cf6; font-weight: 700; margin: 0 0 12px 0;">📊 Pricing Tiers</p>
+            <table style="width: 100%; font-size: 12px; border-collapse: collapse;">
+                <tr style="background: rgba(139, 92, 246, 0.2);">
+                    <th style="padding: 8px; text-align: left; color: #c4b5fd; border-bottom: 1px solid #8b5cf6;">Plan
+                    </th>
+                    <th style="padding: 8px; text-align: left; color: #c4b5fd; border-bottom: 1px solid #8b5cf6;">Price
+                    </th>
+                    <th style="padding: 8px; text-align: left; color: #c4b5fd; border-bottom: 1px solid #8b5cf6;">
+                        Facilities</th>
+                    <th style="padding: 8px; text-align: left; color: #c4b5fd; border-bottom: 1px solid #8b5cf6;">Users
+                    </th>
+                    <th style="padding: 8px; text-align: left; color: #c4b5fd; border-bottom: 1px solid #8b5cf6;">
+                        Reservations</th>
+                    <th style="padding: 8px; text-align: left; color: #c4b5fd; border-bottom: 1px solid #8b5cf6;">
+                        Features</th>
+                </tr>
+                <tr>
+                    <td style="padding: 6px; color: #10b981; font-weight: 600;">🆓 Starter</td>
+                    <td style="padding: 6px; color: white; font-weight: 600;">Free</td>
+                    <td style="padding: 6px; color: white;">1</td>
+                    <td style="padding: 6px; color: white;">5</td>
+                    <td style="padding: 6px; color: white;">100/mo</td>
+                    <td style="padding: 6px; color: #fbbf24;">CloudSystem branding</td>
+                </tr>
+                <tr style="background: rgba(139, 92, 246, 0.15);">
+                    <td style="padding: 6px; color: #eab308; font-weight: 600;">⭐ Pro</td>
+                    <td style="padding: 6px; color: white; font-weight: 600;">$49/mo</td>
+                    <td style="padding: 6px; color: white;">3</td>
+                    <td style="padding: 6px; color: white;">25</td>
+                    <td style="padding: 6px; color: white;">1,000/mo</td>
+                    <td style="padding: 6px; color: #6ee7b7;">White-label branding</td>
+                </tr>
+                <tr>
+                    <td style="padding: 6px; color: #3b82f6; font-weight: 600;">🏢 Business</td>
+                    <td style="padding: 6px; color: white; font-weight: 600;">$149/mo</td>
+                    <td style="padding: 6px; color: white;">10</td>
+                    <td style="padding: 6px; color: white;">100</td>
+                    <td style="padding: 6px; color: white;">Unlimited</td>
+                    <td style="padding: 6px; color: #6ee7b7;">API + Priority support</td>
+                </tr>
+                <tr style="background: rgba(139, 92, 246, 0.15);">
+                    <td style="padding: 6px; color: #ec4899; font-weight: 600;">🚀 Enterprise</td>
+                    <td style="padding: 6px; color: white; font-weight: 600;">Custom</td>
+                    <td style="padding: 6px; color: white;">Unlimited</td>
+                    <td style="padding: 6px; color: white;">Unlimited</td>
+                    <td style="padding: 6px; color: white;">Unlimited</td>
+                    <td style="padding: 6px; color: #6ee7b7;">SLA + On-premise</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="key-point" style="margin-top: 15px;">
+            <p><strong>Land & Expand:</strong> Customers start FREE → hit limits (users, facilities, reservations) →
+                must upgrade. Usage Worker tracks limits. Super Admin sees all platform revenue.</p>
+        </div>
+        <p class="slide-number">10</p>
+    </div>
+
+    <!-- SLIDE 11: Hotel Module -->
+    <div class="slide">
+        <span class="logo">CloudSystem</span>
+        <h2>🏨 Hotel Module - Deep Dive</h2>
+        <p class="subtitle">Production-Ready for Pilot Customers</p>
+
+        <!-- Hotel Schema Table -->
+        <div
+            style="background: rgba(139, 92, 246, 0.1); border: 2px solid #8b5cf6; border-radius: 10px; padding: 15px; margin-top: 15px;">
+            <p style="font-size: 16px; color: #8b5cf6; font-weight: 700; margin: 0 0 12px 0;">📊 Hotel Schema (12
+                Tables)</p>
+            <table style="width: 100%; font-size: 12px; border-collapse: collapse;">
+                <tr style="background: rgba(139, 92, 246, 0.2);">
+                    <th style="padding: 8px; text-align: left; color: #c4b5fd; border-bottom: 1px solid #8b5cf6;">Table
+                    </th>
+                    <th style="padding: 8px; text-align: left; color: #c4b5fd; border-bottom: 1px solid #8b5cf6;">
+                        Purpose</th>
+                    <th style="padding: 8px; text-align: left; color: #c4b5fd; border-bottom: 1px solid #8b5cf6;">
+                        Security</th>
+                </tr>
+                <tr>
+                    <td style="padding: 6px; color: white; font-weight: 600;">hotel.tenants</td>
+                    <td style="padding: 6px; color: white;">Hotel properties</td>
+                    <td style="padding: 6px; color: #6ee7b7;">RLS per tenant</td>
+                </tr>
+                <tr style="background: rgba(139, 92, 246, 0.1);">
+                    <td style="padding: 6px; color: white; font-weight: 600;">hotel.users</td>
+                    <td style="padding: 6px; color: white;">Staff accounts</td>
+                    <td style="padding: 6px; color: #6ee7b7;">RLS per tenant</td>
+                </tr>
+                <tr>
+                    <td style="padding: 6px; color: white; font-weight: 600;">hotel.locations</td>
+                    <td style="padding: 6px; color: white;">Org/City/Facility hierarchy</td>
+                    <td style="padding: 6px; color: #6ee7b7;">RBAC scoped</td>
+                </tr>
+                <tr style="background: rgba(139, 92, 246, 0.1);">
+                    <td style="padding: 6px; color: white; font-weight: 600;">hotel.rooms</td>
+                    <td style="padding: 6px; color: white;">Room inventory</td>
+                    <td style="padding: 6px; color: #6ee7b7;">Location-scoped</td>
+                </tr>
+                <tr>
+                    <td style="padding: 6px; color: white; font-weight: 600;">hotel.stays</td>
+                    <td style="padding: 6px; color: white;">Guest reservations</td>
+                    <td style="padding: 6px; color: #6ee7b7;">Facility-level access</td>
+                </tr>
+                <tr style="background: rgba(139, 92, 246, 0.1);">
+                    <td style="padding: 6px; color: white; font-weight: 600;">hotel.roles</td>
+                    <td style="padding: 6px; color: white;">Staff roles (Admin, Manager, Staff)</td>
+                    <td style="padding: 6px; color: #6ee7b7;">Permission-based</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="key-point" style="margin-top: 15px;">
+            <p><strong>Schema Isolation:</strong> Dedicated <code>cms_hotel_api</code> role can ONLY access
+                <code>hotel.*</code> schema. Cannot see restaurant or spa data. White-label UI with custom branding per
+                tenant.
+            </p>
+        </div>
+
+        <!-- Compliance Tables -->
+        <div style="display: flex; gap: 15px; margin-top: 15px;">
+            <!-- ISO 27001 Table -->
+            <div
+                style="flex: 1; background: rgba(59, 130, 246, 0.1); border: 2px solid #3b82f6; border-radius: 10px; padding: 12px;">
+                <p style="font-size: 14px; color: #3b82f6; font-weight: 700; margin: 0 0 8px 0;">📋 ISO 27001</p>
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse;">
+                    <tr style="background: rgba(59, 130, 246, 0.2);">
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Control</th>
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Description</th>
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Hotel Module</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #60a5fa; font-weight: 600;">A.8.2.1</td>
+                        <td style="padding: 5px; color: white;">Information classification</td>
+                        <td style="padding: 5px; color: #6ee7b7;">Schema isolation</td>
+                    </tr>
+                    <tr style="background: rgba(59, 130, 246, 0.1);">
+                        <td style="padding: 5px; color: #60a5fa; font-weight: 600;">A.9.4.1</td>
+                        <td style="padding: 5px; color: white;">Access restriction</td>
+                        <td style="padding: 5px; color: #6ee7b7;">RLS per tenant</td>
+                    </tr>
+                </table>
+            </div>
+            <!-- SOC 2 Table -->
+            <div
+                style="flex: 1; background: rgba(16, 185, 129, 0.1); border: 2px solid #10b981; border-radius: 10px; padding: 12px;">
+                <p style="font-size: 14px; color: #10b981; font-weight: 700; margin: 0 0 8px 0;">🛡️ SOC 2</p>
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse;">
+                    <tr style="background: rgba(16, 185, 129, 0.2);">
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Criteria</th>
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Description</th>
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Hotel Module</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #34d399; font-weight: 600;">CC6.1</td>
+                        <td style="padding: 5px; color: white;">Logical access</td>
+                        <td style="padding: 5px; color: #93c5fd;">Dedicated DB role</td>
+                    </tr>
+                    <tr style="background: rgba(16, 185, 129, 0.1);">
+                        <td style="padding: 5px; color: #34d399; font-weight: 600;">CC6.3</td>
+                        <td style="padding: 5px; color: white;">Role-based access</td>
+                        <td style="padding: 5px; color: #93c5fd;">Location-scoped RBAC</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <p class="slide-number">11</p>
+    </div>
+
+    <!-- SLIDE 12: Business Model -->
+    <div class="slide">
+        <span class="logo">CloudSystem</span>
+        <h2>💼 Business Model</h2>
+        <p class="subtitle">Two Revenue Streams, Recurring Revenue</p>
+
+        <!-- Revenue Streams Cards (original style) -->
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-icon">🏢</div>
+                <h4>Direct Customers</h4>
+                <p>Individual hotels subscribe directly</p>
+                <ul class="bullet-list" style="margin-top: 15px;">
+                    <li>Self-service signup</li>
+                    <li>Free tier → paid upgrade</li>
+                    <li>See own billing only</li>
+                </ul>
+            </div>
+            <div class="card highlight-card">
+                <div class="card-icon">🤝</div>
+                <h4>Resellers (MSPs)</h4>
+                <p>IT providers white-label our platform</p>
+                <ul class="bullet-list" style="margin-top: 15px;">
+                    <li>Volume licensing</li>
+                    <li>Compose billing for their tenants</li>
+                    <li>Revenue share model</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="key-point" style="margin-top: 15px;">
+            <p><strong>Land & Expand:</strong> Customers start FREE → hit limits → upgrade. Resellers get volume
+                discounts and white-label branding. Both channels tracked by Usage Worker.</p>
+        </div>
+
+        <!-- Compliance Tables -->
+        <div style="display: flex; gap: 15px; margin-top: 15px;">
+            <!-- ISO 27001 Table -->
+            <div
+                style="flex: 1; background: rgba(59, 130, 246, 0.1); border: 2px solid #3b82f6; border-radius: 10px; padding: 12px;">
+                <p style="font-size: 14px; color: #3b82f6; font-weight: 700; margin: 0 0 8px 0;">📋 ISO 27001</p>
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse;">
+                    <tr style="background: rgba(59, 130, 246, 0.2);">
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Control</th>
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Description</th>
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Business Model</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #60a5fa; font-weight: 600;">A.8.2.1</td>
+                        <td style="padding: 5px; color: white;">Information classification</td>
+                        <td style="padding: 5px; color: #6ee7b7;">Tenant data separation</td>
+                    </tr>
+                    <tr style="background: rgba(59, 130, 246, 0.1);">
+                        <td style="padding: 5px; color: #60a5fa; font-weight: 600;">A.15.1.1</td>
+                        <td style="padding: 5px; color: white;">Supplier relationships</td>
+                        <td style="padding: 5px; color: #6ee7b7;">Reseller contracts</td>
+                    </tr>
+                </table>
+            </div>
+            <!-- SOC 2 Table -->
+            <div
+                style="flex: 1; background: rgba(16, 185, 129, 0.1); border: 2px solid #10b981; border-radius: 10px; padding: 12px;">
+                <p style="font-size: 14px; color: #10b981; font-weight: 700; margin: 0 0 8px 0;">🛡️ SOC 2</p>
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse;">
+                    <tr style="background: rgba(16, 185, 129, 0.2);">
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Criteria</th>
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Description</th>
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Business Model</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #34d399; font-weight: 600;">CC6.1</td>
+                        <td style="padding: 5px; color: white;">Logical access</td>
+                        <td style="padding: 5px; color: #93c5fd;">Channel-based isolation</td>
+                    </tr>
+                    <tr style="background: rgba(16, 185, 129, 0.1);">
+                        <td style="padding: 5px; color: #34d399; font-weight: 600;">CC2.3</td>
+                        <td style="padding: 5px; color: white;">Stakeholder communications</td>
+                        <td style="padding: 5px; color: #93c5fd;">Per-channel billing</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <p class="slide-number">12</p>
+    </div>
+
+    <!-- SLIDE 13: Technology Stack -->
+    <div class="slide">
+        <span class="logo">CloudSystem</span>
+        <h2>⚙️ Technology Stack</h2>
+        <p class="subtitle">Enterprise-Grade Technologies for Scale & Security</p>
+
+        <!-- Tech Stack Table -->
+        <div
+            style="background: rgba(139, 92, 246, 0.1); border: 2px solid #8b5cf6; border-radius: 10px; padding: 15px; margin-top: 15px;">
+            <p style="font-size: 16px; color: #8b5cf6; font-weight: 700; margin: 0 0 12px 0;">🔧 Core Technologies</p>
+            <table style="width: 100%; font-size: 12px; border-collapse: collapse;">
+                <tr style="background: rgba(139, 92, 246, 0.2);">
+                    <th style="padding: 8px; text-align: left; color: #c4b5fd; border-bottom: 1px solid #8b5cf6;">
+                        Component</th>
+                    <th style="padding: 8px; text-align: left; color: #c4b5fd; border-bottom: 1px solid #8b5cf6;">
+                        Technology</th>
+                    <th style="padding: 8px; text-align: left; color: #c4b5fd; border-bottom: 1px solid #8b5cf6;">Why It
+                        Matters</th>
+                </tr>
+                <tr>
+                    <td style="padding: 6px; color: white; font-weight: 600;">Framework</td>
+                    <td style="padding: 6px; color: white;">.NET 10</td>
+                    <td style="padding: 6px; color: #6ee7b7;">Enterprise-grade, Fortune 500 trusted</td>
+                </tr>
+                <tr style="background: rgba(139, 92, 246, 0.1);">
+                    <td style="padding: 6px; color: white; font-weight: 600;">Database</td>
+                    <td style="padding: 6px; color: white;">PostgreSQL 18</td>
+                    <td style="padding: 6px; color: #6ee7b7;">Schema isolation, RLS, per-service roles</td>
+                </tr>
+                <tr>
+                    <td style="padding: 6px; color: white; font-weight: 600;">Auth (Control)</td>
+                    <td style="padding: 6px; color: white;">Microsoft Entra ID</td>
+                    <td style="padding: 6px; color: #6ee7b7;">Enterprise SSO, MFA, B2B</td>
+                </tr>
+                <tr style="background: rgba(139, 92, 246, 0.1);">
+                    <td style="padding: 6px; color: white; font-weight: 600;">Auth (Data)</td>
+                    <td style="padding: 6px; color: white;">Own JWT tokens</td>
+                    <td style="padding: 6px; color: #6ee7b7;">Profile-specific, tenant-scoped</td>
+                </tr>
+                <tr>
+                    <td style="padding: 6px; color: white; font-weight: 600;">Messaging</td>
+                    <td style="padding: 6px; color: white;">RabbitMQ</td>
+                    <td style="padding: 6px; color: #6ee7b7;">CQRS, guaranteed delivery</td>
+                </tr>
+                <tr style="background: rgba(139, 92, 246, 0.1);">
+                    <td style="padding: 6px; color: white; font-weight: 600;">Deployment</td>
+                    <td style="padding: 6px; color: white;">Docker + Aspire</td>
+                    <td style="padding: 6px; color: #6ee7b7;">Azure, AWS, on-prem ready</td>
+                </tr>
+                <tr>
+                    <td style="padding: 6px; color: white; font-weight: 600;">Observability</td>
+                    <td style="padding: 6px; color: white;">Grafana + Seq</td>
+                    <td style="padding: 6px; color: #6ee7b7;">Monitoring, structured logs</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="key-point" style="margin-top: 15px;">
+            <p><strong>Production Ready:</strong> All components are battle-tested enterprise technologies. No
+                experimental dependencies.</p>
+        </div>
+
+        <!-- Compliance Tables -->
+        <div style="display: flex; gap: 15px; margin-top: 15px;">
+            <!-- ISO 27001 Table -->
+            <div
+                style="flex: 1; background: rgba(59, 130, 246, 0.1); border: 2px solid #3b82f6; border-radius: 10px; padding: 12px;">
+                <p style="font-size: 14px; color: #3b82f6; font-weight: 700; margin: 0 0 8px 0;">📋 ISO 27001</p>
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse;">
+                    <tr style="background: rgba(59, 130, 246, 0.2);">
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Control</th>
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Description</th>
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Tech Stack</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #60a5fa; font-weight: 600;">A.12.1.2</td>
+                        <td style="padding: 5px; color: white;">Change management</td>
+                        <td style="padding: 5px; color: #6ee7b7;">Docker + CI/CD</td>
+                    </tr>
+                    <tr style="background: rgba(59, 130, 246, 0.1);">
+                        <td style="padding: 5px; color: #60a5fa; font-weight: 600;">A.12.4.1</td>
+                        <td style="padding: 5px; color: white;">Event logging</td>
+                        <td style="padding: 5px; color: #6ee7b7;">Grafana + Seq</td>
+                    </tr>
+                </table>
+            </div>
+            <!-- SOC 2 Table -->
+            <div
+                style="flex: 1; background: rgba(16, 185, 129, 0.1); border: 2px solid #10b981; border-radius: 10px; padding: 12px;">
+                <p style="font-size: 14px; color: #10b981; font-weight: 700; margin: 0 0 8px 0;">🛡️ SOC 2</p>
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse;">
+                    <tr style="background: rgba(16, 185, 129, 0.2);">
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Criteria</th>
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Description</th>
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Tech Stack</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #34d399; font-weight: 600;">CC7.1</td>
+                        <td style="padding: 5px; color: white;">System monitoring</td>
+                        <td style="padding: 5px; color: #93c5fd;">Grafana dashboards</td>
+                    </tr>
+                    <tr style="background: rgba(16, 185, 129, 0.1);">
+                        <td style="padding: 5px; color: #34d399; font-weight: 600;">CC8.1</td>
+                        <td style="padding: 5px; color: white;">Change control</td>
+                        <td style="padding: 5px; color: #93c5fd;">Docker versioning</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <p class="slide-number">13</p>
+    </div>
+
+    <!-- SLIDE 14: Platform Capabilities -->
+    <div class="slide">
+        <span class="logo">CloudSystem</span>
+        <h2>🎯 Platform Capabilities</h2>
+        <p class="subtitle">Production-Ready Features & Strategic Roadmap</p>
+
+        <div style="display: flex; gap: 15px; margin-top: 15px;">
+            <!-- Ready Now Table -->
+            <div
+                style="flex: 1; background: rgba(16, 185, 129, 0.1); border: 2px solid #10b981; border-radius: 10px; padding: 15px;">
+                <p style="font-size: 16px; color: #10b981; font-weight: 700; margin: 0 0 12px 0;">✅ Ready Now</p>
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse;">
+                    <tr style="background: rgba(16, 185, 129, 0.2);">
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Module</th>
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Capabilities</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: white; font-weight: 600;">🏗️ Core</td>
+                        <td style="padding: 5px; color: white;">Four-Plane Security, Schema-Per-Profile, CQRS,
+                            Observability</td>
+                    </tr>
+                    <tr style="background: rgba(16, 185, 129, 0.1);">
+                        <td style="padding: 5px; color: white; font-weight: 600;">🏨 Hotel</td>
+                        <td style="padding: 5px; color: white;">Rooms, Reservations, Check-in/out, Housekeeping</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: white; font-weight: 600;">🔐 Security</td>
+                        <td style="padding: 5px; color: white;">Hierarchical RBAC, RLS, Entra SSO, JWT, pgaudit</td>
+                    </tr>
+                </table>
+            </div>
+            <!-- Coming Soon Table -->
+            <div
+                style="flex: 1; background: rgba(234, 179, 8, 0.1); border: 2px solid #eab308; border-radius: 10px; padding: 15px;">
+                <p style="font-size: 16px; color: #eab308; font-weight: 700; margin: 0 0 12px 0;">🚀 Coming Soon</p>
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse;">
+                    <tr style="background: rgba(234, 179, 8, 0.2);">
+                        <th style="padding: 6px; text-align: left; color: #fcd34d; border-bottom: 1px solid #eab308;">
+                            Module</th>
+                        <th style="padding: 6px; text-align: left; color: #fcd34d; border-bottom: 1px solid #eab308;">
+                            Capabilities</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: white; font-weight: 600;">💳 Billing</td>
+                        <td style="padding: 5px; color: white;">Stripe, Usage metering, Reseller commissions</td>
+                    </tr>
+                    <tr style="background: rgba(234, 179, 8, 0.1);">
+                        <td style="padding: 5px; color: white; font-weight: 600;">🍽️ Restaurant</td>
+                        <td style="padding: 5px; color: white;">Tables, POS, Kitchen scheduling, Inventory</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: white; font-weight: 600;">💆 Spa</td>
+                        <td style="padding: 5px; color: white;">Treatments, Appointments, Therapist management</td>
+                    </tr>
+                    <tr style="background: rgba(234, 179, 8, 0.1);">
+                        <td style="padding: 5px; color: white; font-weight: 600;">📊 Analytics</td>
+                        <td style="padding: 5px; color: white;">Dashboards, Forecasting, AI demand prediction</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="key-point" style="margin-top: 15px;">
+            <p><strong>Strategic Expansion:</strong> Hotel module is production-ready for pilot customers. Additional
+                modules leverage the same security architecture with dedicated schemas.</p>
+        </div>
+
+        <!-- Compliance Tables -->
+        <div style="display: flex; gap: 15px; margin-top: 15px;">
+            <!-- ISO 27001 Table -->
+            <div
+                style="flex: 1; background: rgba(59, 130, 246, 0.1); border: 2px solid #3b82f6; border-radius: 10px; padding: 12px;">
+                <p style="font-size: 14px; color: #3b82f6; font-weight: 700; margin: 0 0 8px 0;">📋 ISO 27001</p>
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse;">
+                    <tr style="background: rgba(59, 130, 246, 0.2);">
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Control</th>
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Description</th>
+                        <th style="padding: 6px; text-align: left; color: #93c5fd; border-bottom: 1px solid #3b82f6;">
+                            Platform</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #60a5fa; font-weight: 600;">A.14.2.9</td>
+                        <td style="padding: 5px; color: white;">System testing</td>
+                        <td style="padding: 5px; color: #6ee7b7;">Module isolation</td>
+                    </tr>
+                </table>
+            </div>
+            <!-- SOC 2 Table -->
+            <div
+                style="flex: 1; background: rgba(16, 185, 129, 0.1); border: 2px solid #10b981; border-radius: 10px; padding: 12px;">
+                <p style="font-size: 14px; color: #10b981; font-weight: 700; margin: 0 0 8px 0;">🛡️ SOC 2</p>
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse;">
+                    <tr style="background: rgba(16, 185, 129, 0.2);">
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Criteria</th>
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Description</th>
+                        <th style="padding: 6px; text-align: left; color: #6ee7b7; border-bottom: 1px solid #10b981;">
+                            Platform</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px; color: #34d399; font-weight: 600;">CC3.4</td>
+                        <td style="padding: 5px; color: white;">Change management</td>
+                        <td style="padding: 5px; color: #93c5fd;">Phased rollout</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <p class="slide-number">14</p>
+    </div>
+
+    <!-- SLIDE 15: Investment Highlights -->
+    <div class="slide">
+        <span class="logo">CloudSystem</span>
+        <h2>🚀 Investment Highlights</h2>
+
+        <div class="grid-2">
+            <ul class="bullet-list">
+                <li><strong>Security-First</strong><br><span style="color: var(--gray); font-size: 14px;">CQRS +
+                        dedicated DB roles per worker</span></li>
+                <li><strong>Multi-Profile</strong><br><span style="color: var(--gray); font-size: 14px;">Hotel,
+                        Restaurant, Kitchen, Spa</span></li>
+                <li><strong>Land & Expand</strong><br><span style="color: var(--gray); font-size: 14px;">Free tier →
+                        usage limits → upgrade</span></li>
+            </ul>
+            <ul class="bullet-list">
+                <li><strong>Channel-Ready</strong><br><span style="color: var(--gray); font-size: 14px;">Resellers
+                        compose billing for tenants</span></li>
+                <li><strong>Enterprise RBAC</strong><br><span
+                        style="color: var(--gray); font-size: 14px;">Org/Country/City/Facility hierarchy</span></li>
+                <li><strong>No Technical Debt</strong><br><span style="color: var(--gray); font-size: 14px;">.NET 10,
+                        PostgreSQL 18</span></li>
+            </ul>
+        </div>
+
+        <div class="cta-box">
+            <h3>Ready to Transform Hospitality Tech</h3>
+            <p>Enterprise security meets modern SaaS—built for scale</p>
+        </div>
+        <p class="slide-number">15</p>
+    </div>
+
+    <!-- SLIDE 16: Contact -->
+    <div class="slide" style="justify-content: center; align-items: center; text-align: center;">
+        <h1>Thank You</h1>
+        <p class="subtitle" style="margin-top: 20px;">CloudSystem - Enterprise Multi-Tenant SaaS Platform</p>
+        <div style="margin-top: 50px;">
+            <p style="font-size: 18px; color: var(--gray); margin-bottom: 15px;">For investment inquiries:</p>
+            <p style="font-size: 22px; color: var(--light);">Sebastian Wasilewski</p>
+            <p style="font-size: 18px; color: var(--secondary); margin-top: 10px;">KBX Systems</p>
+        </div>
+        <div style="margin-top: 50px;">
+            <span class="security-badge">ISO 27001</span>
+            <span class="security-badge">SOC 2</span>
+            <span class="security-badge">.NET 10</span>
+            <span class="security-badge">PostgreSQL 18</span>
+            <span class="security-badge">Hotel Ready</span>
+        </div>
+        <p class="slide-number">16</p>
+    </div>
+
+</body>
+
+</html>
