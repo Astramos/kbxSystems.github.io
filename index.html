@@ -3,7 +3,9 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>CloudSystem - Investor Presentation</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
@@ -577,10 +579,27 @@
 
         /* Mobile Responsive Design */
         @media screen and (max-width: 768px) {
+
+            /* iOS Safari specific fixes */
+            html {
+                -webkit-text-size-adjust: 100%;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            body {
+                overflow-x: hidden;
+                width: 100%;
+            }
+
             .slide {
                 padding: 20px 15px;
+                padding-top: env(safe-area-inset-top, 20px);
+                padding-bottom: env(safe-area-inset-bottom, 20px);
                 min-height: auto;
                 height: auto;
+                overflow-x: hidden;
+                word-wrap: break-word;
+                overflow-wrap: break-word;
             }
 
             h1 {
