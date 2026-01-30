@@ -575,6 +575,139 @@
             color: rgba(255, 255, 255, 0.8);
         }
 
+        /* Mobile Responsive Design */
+        @media screen and (max-width: 768px) {
+            .slide {
+                padding: 20px 15px;
+                min-height: auto;
+                height: auto;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            h2 {
+                font-size: 22px;
+                margin-bottom: 15px;
+            }
+
+            h3 {
+                font-size: 18px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+                margin-bottom: 20px;
+            }
+
+            .tagline {
+                font-size: 16px;
+            }
+
+            .logo {
+                position: relative;
+                top: 0;
+                left: 0;
+                margin-bottom: 15px;
+            }
+
+            .slide-number {
+                position: relative;
+                bottom: 0;
+                right: 0;
+                text-align: center;
+                margin-top: 20px;
+            }
+
+            .grid-2,
+            .grid-3,
+            .grid-4,
+            .grid-5 {
+                grid-template-columns: 1fr !important;
+                gap: 15px;
+            }
+
+            .card {
+                padding: 15px;
+            }
+
+            .card-icon {
+                font-size: 28px;
+            }
+
+            .card h4 {
+                font-size: 16px;
+            }
+
+            .card p {
+                font-size: 13px;
+            }
+
+            table {
+                font-size: 11px !important;
+            }
+
+            th,
+            td {
+                padding: 6px 8px !important;
+            }
+
+            .key-point {
+                padding: 10px 12px;
+            }
+
+            .key-point p {
+                font-size: 13px;
+            }
+
+            ul.bullet-list li {
+                font-size: 14px;
+                padding: 6px 0;
+                padding-left: 25px;
+            }
+
+            .flow-diagram {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .flow-step {
+                padding: 12px;
+            }
+
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+
+            .cta-box {
+                padding: 20px;
+            }
+
+            .cta-box h3 {
+                font-size: 18px;
+            }
+
+            .cta-box p {
+                font-size: 14px;
+            }
+
+            .security-badge {
+                font-size: 11px;
+                padding: 5px 10px;
+            }
+
+            /* Inline style overrides for flex layouts */
+            [style*="display: flex"] {
+                flex-direction: column !important;
+            }
+
+            [style*="flex: 1"] {
+                flex: none !important;
+                width: 100% !important;
+            }
+        }
+
         @media print {
             .slide {
                 height: 100vh;
